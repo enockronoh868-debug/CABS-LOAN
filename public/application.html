@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07558e">
+<title>CABS | Loan Application</title>
+<style>
+:root{--navy:#123c5a;--blue:#07558e;--green:#39b96b;--ink:#333;--line:#d8d8d8}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{width:min(100% - 28px,545px);margin:16px auto 30px;background:#fff;padding:16px 14px 28px;box-shadow:0 3px 10px #00000020}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 26px;border-bottom:3px solid var(--green)}
+.logo{width:min(68%,300px);height:auto;display:block}
+.welcome{text-align:center;font-size:20px;font-weight:700;white-space:nowrap}
+.person{display:block;color:#1029bb;font-size:38px;line-height:1.1}
+h1{text-align:center;color:var(--navy);font-size:27px;margin:35px 0 10px}
+.intro{text-align:center;color:#666;line-height:1.55;margin:0 0 14px;font-size:16px}
+label{display:block;font-size:20px;margin:16px 0 7px}
+input,select{width:100%;height:57px;border:1px solid #d7d7d7;border-radius:12px;padding:0 14px;font-size:16px;color:#333;background:#fff;outline:none}
+input:focus,select:focus{border-color:#07558e;box-shadow:0 0 0 2px #07558e18}
+input::placeholder{color:#999}
+.consent{display:flex;align-items:flex-start;gap:9px;margin:18px 0 20px;font-size:16px;line-height:1.55;text-align:center}
+.consent input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--blue)}
+.submit{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:18px;font-weight:700;padding:18px 10px;cursor:pointer}
+.submit:hover{background:#064775}
+.message{display:none;margin-top:16px;padding:14px;border-radius:10px;background:#eef8f0;color:#17652c;line-height:1.45}
+.error{display:none;color:#b42318;font-size:13px;margin-top:10px}
+@media(max-width:390px){.page{padding:14px 12px 24px}.intro{font-size:15px}label{font-size:19px}input,select{height:54px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<img class="logo" alt="CABS — A Member of the Old Mutual Group" src="cabs-logo.jpg">
+<div class="welcome"><span class="person">♙</span>Welcome</div>
+</header>
+<h1>Loan Application</h1>
+<p class="intro">Please fill in all required details accurately. All information is kept confidential and used only for loan processing and verification only.</p>
+<form id="loanForm">
+<label for="fullName">Full name</label>
+<input id="fullName" name="fullName" autocomplete="name" required>
+
+<label for="phone">Phone Number</label>
+<input id="phone" name="phone" type="tel" placeholder="0785345678" autocomplete="tel" required>
+
+<label for="nationalId">National ID</label>
+<input id="nationalId" name="nationalId" required>
+
+<label for="loanAmount">Lon Amount(USD)</label>
+<input id="loanAmount" name="loanAmount" type="number" min="500" max="50000" step="1" placeholder="USD 10,000" required>
+
+<label for="employment">Employment Status</label>
+<select id="employment" name="employment" required>
+<option>Self-Employed</option>
+<option>Employed</option>
+<option>Unemployed</option>
+<option>Retired</option>
+</select>
+
+<label for="income">Monthy Net Income</label>
+<input id="income" name="income" type="number" min="0" step="0.01" placeholder="USD 0.00" required>
+
+<label for="repayment">Repayment</label>
+<select id="repayment" name="repayment" required>
+<option value="6">6 months</option>
+<option value="12">12 months</option>
+<option value="24">24 months</option>
+<option value="36">36 months</option>
+<option value="48">48 months</option>
+<option value="60">60 months</option>
+</select>
+
+<div class="consent">
+<input id="agree" name="agree" type="checkbox" required>
+<span><label for="agree" style="display:inline;font-size:16px;margin:0">I confirm that the information provided is true and I agree to the CABS Loans terms and conditions.</label></span>
+</div>
+
+<button class="submit" type="submit">SUBMIT APPLICATION</button>
+<div class="error" id="error" role="alert"></div>
+<div class="message" id="message" role="status"></div>
+</form>
+</main>
+
+<script>
+const params=new URLSearchParams(location.search);
+const amount=params.get('amount'),term=params.get('term');
+
+if(amount && Number.isFinite(Number(amount)) && Number(amount)>=500 && Number(amount)<=50000)
+document.getElementById('loanAmount').value=amount;
+
+if(term && ['6','12','24','36','48','60'].includes(term))
+document.getElementById('repayment').value=term;
+
+document.getElementById('loanForm').addEventListener('submit',event=>{
+ event.preventDefault();
+
+ const form=event.currentTarget;
+ const error=document.getElementById('error');
+ const message=document.getElementById('message');
+
+ error.style.display='none';
+ message.style.display='none';
+
+ if(!form.reportValidity()) return;
+
+ if(!document.getElementById('agree').checked){
+ error.textContent='Please confirm the declaration before submitting.';
+ error.style.display='block';
+ return;
+ }
+
+ message.textContent='Your details passed the form checks in this demo. This page is not connected to CABS and has not sent or stored an application. Contact CABS through its verified official channels to submit a real loan application.';
+
+ message.style.display='block';
+});
+</script>
+</body>
+</html>
