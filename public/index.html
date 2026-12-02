@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10204f">
+<title>CABS | Loan Calculator</title>
+<style>
+:root{--navy:#101f50;--blue:#07558e;--green:#20ad39;--ink:#252a32;--muted:#777f88;--line:#e7e9ed;--pale:#f4f6ff}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{width:min(100% - 28px,560px);margin:18px auto 36px}
+.shell{background:#fff;padding:20px 22px 28px;border-radius:3px;box-shadow:0 3px 12px #00000018}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 24px;border-bottom:3px solid #39b96b}
+.logo{display:block;width:min(68%,310px);height:auto;object-fit:contain}
+.welcome{text-align:center;font-weight:700;font-size:17px;white-space:nowrap}
+.person{display:block;color:#1029bb;font-size:38px;line-height:1.1;font-weight:400}
+.hero{text-align:center;padding:28px 0 24px}
+.hero h1{font-size:23px;margin:0 0 12px;color:var(--green)}.hero h1 span{color:var(--navy)}
+.hero p{font-size:13px;color:#9bb99f;margin:0}
+.calculator{padding:25px 24px 26px;border-radius:20px;background:white;box-shadow:0 2px 24px #00000012}
+h2{text-align:center;font-size:18px;margin:0 0 28px;padding-bottom:21px;border-bottom:1px solid var(--line)}
+.field-label{text-align:center;color:#777;font-size:12px;letter-spacing:.7px;font-weight:700;margin-bottom:18px}
+.amount{text-align:center;font-size:28px;font-weight:700;margin-bottom:28px}
+input[type=range]{width:100%;accent-color:var(--navy);cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;color:#666;font-size:10px;margin-top:8px}
+.term-heading{text-align:center;margin:34px 0 16px}
+.term-heading small{display:block;color:#777;font-weight:700;font-size:11px;letter-spacing:.6px;margin-bottom:16px}
+.term-heading strong{font-size:21px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 40px}
+.term{border:1px solid #e2e5e9;border-radius:12px;background:#fafbfc;padding:14px 5px;font-weight:700;color:#555;cursor:pointer;box-shadow:0 1px 3px #0000000d}
+.term.active{background:#20b52e;color:#fff;border-color:#20b52e;box-shadow:0 3px 9px #20b52e44}
+.payment{background:linear-gradient(110deg,#f4f8ff,#f1f0ff);border:1px solid #e5e8f4;border-radius:16px;text-align:center;padding:29px 12px;margin-bottom:38px}
+.payment small{display:block;color:#777;font-weight:700;letter-spacing:.7px;margin-bottom:14px}
+.payment strong{font-size:29px}.payment p{font-size:12px;color:#777;margin:14px 0 0}
+.apply{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;font-weight:700;letter-spacing:.5px;border-radius:17px;padding:21px 12px;box-shadow:0 10px 22px #17275b22}
+.features{display:grid;gap:16px;margin-top:42px}
+.feature{display:flex;align-items:center;justify-content:center;gap:22px;background:linear-gradient(110deg,#f5f8ff,#f1f0ff);border:1px solid #e5e8f4;border-radius:16px;padding:20px 12px;min-height:104px}
+.feature-icon{width:66px;height:66px;flex:none;border-radius:50%;background:linear-gradient(135deg,#100c24,#44206c);display:grid;place-items:center;font-size:25px}
+.feature-copy{text-align:center;min-width:150px}.feature-copy strong{display:block;font-size:14px;margin-bottom:8px}.feature-copy span{font-size:12px;color:#555}
+.note{text-align:center;color:#89909a;font-size:11px;margin:22px 4px 0}
+@media(max-width:390px){.shell{padding:15px 13px 22px}.calculator{padding:22px 16px}.terms{gap:8px}.term{font-size:12px}.feature{gap:12px}.feature-copy{min-width:130px}}
+</style>
+</head>
+<body>
+<main class="page"><section class="shell">
+<header class="header">
+<img class="logo" alt="CABS — A Member of the Old Mutual Group" src="cabs-logo.jpg">
+<div class="welcome"><span class="person">♙</span>Welcome</div>
+</header>
+<section class="hero"><h1>Get Your Loan Approved <span>Fast</span></h1><p>Quick approval · Competitive rates · Flexible terms</p></section>
+<section class="calculator" aria-label="Loan calculator">
+<h2>Loan Calculator</h2>
+<div class="field-label">LOAN AMOUNT</div>
+<div class="amount" id="amountDisplay">$50,000</div>
+<input id="amount" type="range" min="500" max="50000" step="500" value="50000" aria-label="Loan amount">
+<div class="range-labels"><span>USD 500</span><span>USD 50,000</span></div>
+<div class="term-heading"><small>LOAN TERM</small><strong id="termDisplay">12 months</strong></div>
+<div class="terms" role="group" aria-label="Loan term">
+<button class="term" data-months="6">6 months</button>
+<button class="term active" data-months="12">12 months</button>
+<button class="term" data-months="24">24 months</button>
+<button class="term" data-months="36">36 months</button>
+<button class="term" data-months="48">48 months</button>
+<button class="term" data-months="60">60 months</button>
+</div>
+<div class="payment"><small>MONTHLY PAYMENT</small><strong id="payment">$4,268.93</strong><p>Interest rate: 4.5% APR</p></div>
+<a class="apply" id="applyLink" href="application.html">APPLY NOW</a>
+<div class="features">
+<div class="feature"><div class="feature-icon">⚡</div><div class="feature-copy"><strong>Fast Approval</strong><span>Within 24 hours</span></div></div>
+<div class="feature"><div class="feature-icon">💰</div><div class="feature-copy"><strong>Low Rates</strong><span>From 8%</span></div></div>
+<div class="feature"><div class="feature-icon">🔒</div><div class="feature-copy"><strong>Secure</strong><span>Bank-level security</span></div></div>
+</div>
+</section>
+<p class="note">Loan estimates are illustrative and subject to eligibility and approval.</p>
+</section></main>
+<script>
+const amountInput=document.getElementById('amount');
+const amountDisplay=document.getElementById('amountDisplay');
+const paymentDisplay=document.getElementById('payment');
+const termDisplay=document.getElementById('termDisplay');
+const applyLink=document.getElementById('applyLink');
+let months=12;
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function update(){
+ const principal=Number(amountInput.value), rate=0.045/12;
+ const payment=rate===0?principal/months:principal*rate/(1-Math.pow(1+rate,-months));
+ amountDisplay.textContent='$'+principal.toLocaleString('en-US');
+ paymentDisplay.textContent=money(payment);
+ termDisplay.textContent=months+' months';
+ applyLink.href='application.html?amount='+principal+'&term='+months;
+}
+amountInput.addEventListener('input',update);
+document.querySelectorAll('.term').forEach(btn=>btn.addEventListener('click',()=>{
+ months=Number(btn.dataset.months);
+ document.querySelectorAll('.term').forEach(b=>b.classList.toggle('active',b===btn));
+ update();
+}));
+update();
+</script>
+</body>
+  </html>
